@@ -1,0 +1,377 @@
+/* Variáveis CSS para definir cores e estilos globais */
+:root {
+  --bg-color: rgba(0, 0, 0, 0.9);
+  --primary-color: rgba(255, 255, 255, 0.9);
+  --secundary-color: rgba(255, 255, 255, 0.75);
+  --bg-button: rgba(255, 255, 255, 0.9);
+  --color-button: rgba(0, 0, 0, 0.9);
+  --bg-button-secundary: rgba(0, 0, 0, 0.9);
+  --color-button-secundary: rgba(255, 255, 255, 0.9);
+  --border-button: rgba(255, 255, 255, 0.7);
+}
+
+/* Reset de estilos padrão para garantir consistência */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+/* Definição de fontes personalizadas */
+@font-face {
+  font-family: "Clash";
+  src: url(../assets/fonts/ClashDisplay-Bold.ttf);
+  font-weight: 800;
+}
+@font-face {
+  font-family: "Clash";
+  src: url(../assets/fonts/ClashDisplay-Medium.ttf);
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Clash";
+  src: url(../assets/fonts/ClashDisplay-Regular.ttf);
+  font-weight: 500;
+}
+
+/* Estilos do cabeçalho fixo */
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 32px 4vw;
+  position: fixed;
+  mix-blend-mode: difference;
+  width: 100%;
+  z-index: 99;
+  h1 {
+    font-weight: 500;
+    font-size: 24px;
+  }
+}
+
+/* Estilos para títulos */
+h1,
+h2 {
+  font-family: "Clash", "Inter", sans-serif;
+}
+
+h2 {
+  font-size: clamp(24px, 3.5vw, 3.5vw);
+  font-weight: 500;
+}
+
+p {
+  color: var(--secundary-color);
+}
+
+/* Estilos para seções e rodapé */
+section,
+footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Estilos para botões */
+.botoes {
+  display: flex;
+  gap: 32px;
+
+  a {
+    color: var(--color-button);
+    background-color: var(--bg-button);
+    padding: 8px 8px 8px 20px;
+    display: flex;
+    align-items: center;
+    border-radius: 40px;
+    gap: 10px;
+  }
+
+  .botaoSecundario {
+    background-color: var(--bg-button-secundary);
+    color: var(--color-button-secundary);
+    border: 1px solid var(--border-button);
+  }
+}
+
+/* Estilos do corpo da página */
+body {
+  background-color: var(--bg-color);
+  color: var(--primary-color);
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Estilos para imagens de fundo */
+.bg {
+  position: absolute;
+  z-index: -1;
+
+  img,
+  video {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  video {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+
+.transicao {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+.retangulos {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+  div {
+    background-color: #000;
+    width: 100%;
+    transform: translateY(-100%);
+  }
+}
+/* Estilos da seção hero */
+.hero {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  justify-content: center;
+  align-items: center;
+
+  .subtitulo {
+    position: relative;
+    overflow: hidden;
+    width: 350px;
+    height: 56px;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 72px;
+    border-radius: 5rem;
+
+    &::after {
+      content: "";
+      background-color: rgba(0, 0, 0, 0.2);
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      z-index: 1;
+    }
+
+    video {
+      position: absolute;
+      width: 100%;
+      z-index: -1;
+      top: 0;
+      left: 0;
+    }
+    h3 {
+      font-size: 16px;
+      z-index: 2;
+      font-weight: 400;
+      color: rgba(216, 216, 216);
+      mix-blend-mode: color-dodge;
+    }
+  }
+}
+
+/* Estilos do conteúdo principal da hero */
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 13vw;
+
+  h2 {
+    text-align: center;
+  }
+
+  p {
+    text-align: center;
+    width: 70%;
+    font-size: clamp(16px, 1.1vw, 1.1vw);
+    line-height: clamp(24px, 1.8vw, 1.8vw);
+    margin-top: 24px;
+    margin-bottom: 40px;
+  }
+}
+
+/* Estilos da seção de texto animado */
+.texto-animado {
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  h2 {
+    font-size: 5vw;
+    font-weight: 400;
+    font-family: "inter", sans-serif;
+    color: var(--secundary-color);
+    padding: 4vw;
+  }
+}
+
+/* Estilos da seção de projetos recentes */
+.projetos-recentes {
+  margin-top: -2px;
+  justify-content: center;
+  position: relative;
+  background-color: #000;
+  z-index: 10;
+  align-items: center;
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  p {
+    margin-bottom: 52px;
+  }
+}
+
+/* Estilos para a galeria de projetos */
+.projetos {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.animacaoFooter {
+  position: relative;
+  width: 100%;
+  height: 100lvh;
+}
+
+.final {
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  .diamante {
+    z-index: 2;
+  }
+
+  h2 {
+    font-size: 9vw;
+    position: absolute;
+  }
+}
+/* Estilos do rodapé */
+footer {
+  position: absolute;
+  height: 100%;
+  top: 0;
+  opacity: 0;
+  left: 0;
+  z-index: 3;
+  flex-direction: row;
+  align-items: end;
+  overflow: hidden;
+  justify-content: space-between;
+
+  .bg {
+    top: 0;
+  }
+
+  .esquerda {
+    h2 {
+      font-size: 10vw;
+    }
+    padding: 4vw;
+    div {
+      display: flex;
+      gap: 32px;
+
+      a {
+        color: var(--secundary-color);
+      }
+    }
+  }
+
+  .direita {
+    width: 45%;
+    padding: 4vw;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    h2 {
+      font-size: 3vw;
+      text-align: end;
+    }
+
+    p {
+      margin: 32px 0;
+    }
+  }
+}
+/* Estilos para telas menores (responsividade) */
+@media (max-width: 575.98px) {
+  .botoes {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero {
+    .conteudo {
+      padding: 0;
+    }
+
+    .subtitulo {
+      margin-bottom: 24px;
+      margin-top: 62px;
+    }
+  }
+}
+
+@media (max-width: 730px) {
+  footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+
+    .esquerda {
+      h2 {
+        font-size: 10vw;
+      }
+
+      div {
+        justify-content: center;
+        flex-direction: column;
+        gap: 0;
+
+        a {
+          color: var(--secundary-color);
+        }
+      }
+    }
+
+    .direita {
+      width: 100%;
+      align-items: center;
+      h2 {
+        font-size: 5vw;
+        text-align: center;
+      }
+
+      p {
+        margin: 32px 0;
+      }
+    }
+  }
+}
